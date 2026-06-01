@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CodeLearn - Front-End Master</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#1e3a8a",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container-high": "#dee9fc",
+                      "inverse-surface": "#27313f",
+                      "tertiary-container": "#3e4042",
+                      "surface-tint": "#4059aa",
+                      "tertiary-fixed-dim": "#c5c6c8",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#e6eeff",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "on-secondary-fixed": "#001a42",
+                      "surface-dim": "#d0dbed",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#fefcff",
+                      "surface-variant": "#d9e3f6",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#f8f9ff",
+                      "on-primary-fixed": "#00164e",
+                      "tertiary-fixed": "#e1e2e4",
+                      "tertiary": "#282a2c",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#b6c4ff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#264191",
+                      "on-tertiary-container": "#aaacae",
+                      "on-secondary-fixed-variant": "#004395",
+                      "primary-fixed": "#dce1ff",
+                      "outline-variant": "#c5c5d3",
+                      "on-surface": "#121c2a",
+                      "on-background": "#121c2a",
+                      "secondary-container": "#2170e4",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-container": "#90a8ff",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "outline": "#757682",
+                      "surface-container-highest": "#d9e3f6",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f8f9ff",
+                      "primary": "#00236f",
+                      "secondary": "#0058be",
+                      "on-surface-variant": "#444651"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "max-width": "1280px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "lg": "48px",
+                      "base": "8px",
+                      "md": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "code-inline": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "code-inline": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full h-[72px] bg-surface-container-lowest border-b border-surface-variant z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto h-full">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-headline-sm" data-icon="terminal">terminal</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">CodeLearn</span>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-label-md text-label-md text-primary font-semibold border-b-2 border-primary cursor-pointer active:opacity-80 hover:text-secondary transition-colors duration-200" href="#home">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant cursor-pointer active:opacity-80 hover:text-secondary transition-colors duration-200" href="#technologies">Technologies</a>
+<a class="font-label-md text-label-md text-on-surface-variant cursor-pointer active:opacity-80 hover:text-secondary transition-colors duration-200" href="#curiosities">Curiosities</a>
+</nav>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-xs rounded-lg cursor-pointer active:opacity-80 transition-all hover:bg-secondary">
+                Start Learning
+            </button>
+</div>
+</header>
+<main class="mt-[72px]">
+<!-- Hero Section -->
+<section class="relative w-full py-xl bg-surface-container-lowest overflow-hidden" id="home">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto grid md:grid-cols-2 items-center gap-lg">
+<div class="reveal">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-md">
+                        Front-End: HTML, CSS e JavaScript
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-[600px]">
+                        Domine as tecnologias fundamentais que dão vida à web moderna. Do esqueleto estrutural à interatividade avançada, aprenda a construir experiências digitais de classe mundial.
+                    </p>
+<div class="flex gap-md">
+<button class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-lg py-md rounded-xl hover:shadow-sm transition-all active:scale-95">
+                            Começar Agora
+                        </button>
+<button class="outline outline-1 outline-primary text-primary font-label-md text-label-md px-lg py-md rounded-xl hover:bg-surface-container transition-all">
+                            Ver Documentação
+                        </button>
+</div>
+</div>
+<div class="relative reveal delay-200 h-[400px] w-full bg-surface-container-high rounded-full overflow-hidden">
+<img alt="Development Workspace" class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="A high-tech, professional workspace featuring a sleek laptop displaying clean lines of code on its screen. The environment is minimalist and bright, following a light-mode aesthetic with a palette of deep blues and crisp whites. Soft ambient lighting illuminates the organized desk, creating an atmosphere of focused, structured progress in a modern software development setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4JTd_YcTBWT9qCyEtz-0gOONAk5GzXvSGqAwiSt-Ew39_0rDb6HN8onGlHhsS0TIb042IxF5D3J0BMAI6M75KnmltC3lnQrPuiJUzhbqBmuZWD6x1C8gesJhOgDrxN71_yl0udNwJ8GLMUcnAXtd58f23KlZ6_R7myLtuIZ8n1v0lVIX8qQyPtpk96RIeA7rRIxmy6Y_1qrXNsNX_mzNzobLf_lQAsvdEe9c1XuQE2zEanKw7q2bqopc0wSJHTciiv9u-cLLzdZ4b"/>
+</div>
+</div>
+</section>
+<!-- Introduction Section -->
+<section class="bg-surface py-xl border-y border-surface-variant">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto reveal">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">A Base de Tudo</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Desenvolvimento front-end não é apenas sobre escrever código; é sobre criar pontes entre máquinas e seres humanos. HTML fornece o significado, CSS provê a estética e JavaScript injeta o comportamento. Juntas, essas tecnologias formam o ecossistema mais acessível e poderoso do mundo tecnológico contemporâneo.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Tech Cards (Bento-ish Grid) -->
+<section class="py-xl bg-surface" id="technologies">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- HTML Card -->
+<div class="reveal bg-surface-container-lowest p-md border border-surface-variant rounded-xl hover:shadow-sm transition-all group">
+<div class="w-[40px] h-[40px] bg-primary-container/10 flex items-center justify-center rounded-lg mb-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary" data-icon="code">code</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">HTML5</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">A espinha dorsal de qualquer site. Define a estrutura semântica e a hierarquia do conteúdo.</p>
+<button class="text-secondary font-label-md text-label-md hover:underline inline-flex items-center gap-xs">
+                            Learn More <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- CSS Card -->
+<div class="reveal delay-100 bg-surface-container-lowest p-md border border-surface-variant rounded-xl hover:shadow-sm transition-all group">
+<div class="w-[40px] h-[40px] bg-primary-container/10 flex items-center justify-center rounded-lg mb-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary" data-icon="palette">palette</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">CSS3</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">A alma visual da web. Responsável por layout, cores, tipografia e animações fluidas.</p>
+<button class="text-secondary font-label-md text-label-md hover:underline inline-flex items-center gap-xs">
+                            Learn More <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- JS Card -->
+<div class="reveal delay-200 bg-surface-container-lowest p-md border border-surface-variant rounded-xl hover:shadow-sm transition-all group">
+<div class="w-[40px] h-[40px] bg-primary-container/10 flex items-center justify-center rounded-lg mb-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary" data-icon="terminal">terminal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">JavaScript</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">O cérebro interativo. Permite criar conteúdo dinâmico, controlar multimídia e muito mais.</p>
+<button class="text-secondary font-label-md text-label-md hover:underline inline-flex items-center gap-xs">
+                            Learn More <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Section 1: HTML -->
+<section class="py-xl bg-surface-container-lowest">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto flex flex-col md:flex-row items-center gap-lg">
+<div class="w-full md:w-1/2 reveal">
+<span class="text-primary font-label-md tracking-widest uppercase">Estrutura</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-xs mb-md">HTML como Fundação</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Imagine construir uma casa. O HTML representa as vigas, paredes e a planta baixa. É uma linguagem de marcação que instrui o navegador sobre o que é um título, o que é um parágrafo e onde estão as imagens, garantindo que o conteúdo seja acessível para humanos e máquinas.
+                    </p>
+</div>
+<div class="w-full md:w-1/2 p-md bg-surface-container rounded-xl reveal delay-200 font-code-inline text-code-inline">
+<div class="flex gap-xs mb-md">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+</div>
+<pre class="text-primary overflow-x-auto"><code>&lt;header&gt;
+  &lt;h1&gt;Bem-vindo ao CodeLearn&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Início&lt;/li&gt;
+      &lt;li&gt;Aulas&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+</div>
+</div>
+</section>
+<!-- Detailed Section 2: CSS -->
+<section class="py-xl bg-tertiary-fixed text-on-tertiary-fixed">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto flex flex-col md:flex-row-reverse items-center gap-lg">
+<div class="w-full md:w-1/2 reveal">
+<span class="text-secondary font-label-md tracking-widest uppercase">Estilo</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-xs mb-md">CSS como Identidade</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        O CSS é o que transforma uma lista simples de textos em uma interface rica. Ele permite que designers e desenvolvedores controlem meticulosamente o espaçamento, a tipografia e as cores, adaptando a experiência para qualquer tamanho de tela através do design responsivo.
+                    </p>
+</div>
+<div class="w-full md:w-1/2 p-md bg-on-tertiary rounded-xl reveal delay-200 shadow-sm">
+<div class="flex flex-col gap-sm">
+<div class="h-8 bg-primary rounded w-3/4"></div>
+<div class="h-4 bg-surface-variant rounded w-full"></div>
+<div class="h-4 bg-surface-variant rounded w-5/6"></div>
+<div class="flex gap-sm mt-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed"></div>
+<div class="flex-1 space-y-2 py-1">
+<div class="h-4 bg-surface-variant rounded"></div>
+<div class="h-4 bg-surface-variant rounded w-1/2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparison Table Section -->
+<section class="py-xl bg-surface">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto reveal">
+<h2 class="font-headline-md text-headline-md text-on-surface text-center mb-lg">A Tríade Front-End</h2>
+<div class="overflow-x-auto border border-surface-variant rounded-xl shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="p-md font-semibold text-primary border-b border-surface-variant">Característica</th>
+<th class="p-md font-semibold text-primary border-b border-surface-variant">HTML</th>
+<th class="p-md font-semibold text-primary border-b border-surface-variant">CSS</th>
+<th class="p-md font-semibold text-primary border-b border-surface-variant">JavaScript</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors">
+<td class="p-md font-semibold text-on-surface">Papel</td>
+<td class="p-md text-on-surface-variant">Estrutura</td>
+<td class="p-md text-on-surface-variant">Apresentação</td>
+<td class="p-md text-on-surface-variant">Comportamento</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface-container transition-colors">
+<td class="p-md font-semibold text-on-surface">Foco Primário</td>
+<td class="p-md text-on-surface-variant">Conteúdo e Semântica</td>
+<td class="p-md text-on-surface-variant">Estética e Layout</td>
+<td class="p-md text-on-surface-variant">Lógica e Dados</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-md font-semibold text-on-surface">Execução</td>
+<td class="p-md text-on-surface-variant">Renderizado pelo Browser</td>
+<td class="p-md text-on-surface-variant">Aplicado pelo Engine de Render</td>
+<td class="p-md text-on-surface-variant">Interpretado pela V8 / Engines</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Curiosities Section -->
+<section class="py-xl bg-surface-container-lowest border-t border-surface-variant" id="curiosities">
+<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-lg text-center reveal">Curiosidades do Mundo Web</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md reveal delay-100">
+<div class="flex gap-md items-start p-md hover:bg-surface rounded-xl transition-all">
+<div class="p-xs bg-primary-container text-on-primary rounded">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[20px] mb-xs">A velocidade importa</h4>
+<p class="font-body-md text-on-surface-variant">Um atraso de apenas 1 segundo no carregamento de uma página pode reduzir as conversões em 7%.</p>
+</div>
+</div>
+<div class="flex gap-md items-start p-md hover:bg-surface rounded-xl transition-all">
+<div class="p-xs bg-primary-container text-on-primary rounded">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[20px] mb-xs">JavaScript em 10 dias</h4>
+<p class="font-body-md text-on-surface-variant">Brendan Eich criou a primeira versão do JavaScript em apenas 10 dias em 1995.</p>
+</div>
+</div>
+<div class="flex gap-md items-start p-md hover:bg-surface rounded-xl transition-all">
+<div class="p-xs bg-primary-container text-on-primary rounded">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[20px] mb-xs">Mobile First</h4>
+<p class="font-body-md text-on-surface-variant">Mais de 55% do tráfego global da internet hoje vem de dispositivos móveis.</p>
+</div>
+</div>
+<div class="flex gap-md items-start p-md hover:bg-surface rounded-xl transition-all">
+<div class="p-xs bg-primary-container text-on-primary rounded">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[20px] mb-xs">O Primeiro Site</h4>
+<p class="font-body-md text-on-surface-variant">O primeiro site da história foi ao ar em 1991 e ainda está disponível online até hoje.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg bg-tertiary text-on-tertiary">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-sm text-on-tertiary">CodeLearn</span>
+<p class="font-label-md text-label-md text-on-tertiary-container mt-xs max-w-md text-center md:text-left">
+                    © 2024 CodeLearn. Aluno: Artur Gomes Soares, Turma: Informática 2, Professor: Leonardo Rocha
+                </p>
+</div>
+<div class="flex gap-md">
+<a class="font-label-md text-label-md text-on-tertiary-container hover:text-on-tertiary transition-opacity cursor-pointer" href="#">Documentation</a>
+<a class="font-label-md text-label-md text-on-tertiary-container hover:text-on-tertiary transition-opacity cursor-pointer" href="#">Contact</a>
+<a class="font-label-md text-label-md text-on-tertiary-container hover:text-on-tertiary transition-opacity cursor-pointer" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal animation on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
